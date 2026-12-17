@@ -3,5 +3,5 @@
 // publicUrl：对外分享链接（显示在「关于」页，供复制）
 window.STUDY_CONFIG = {
   apiBase: '',
-  publicUrl: 'https://epvzpes2r4k4sah7ee3yvsxivq.srv.us/',
+  publicUrl: 'https://dggsdgds.github.io/qixue-study/',
 };

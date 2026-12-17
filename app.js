@@ -1033,7 +1033,7 @@ function renderAbout(el) {
           <li><b>生成结果</b>：拆分每日任务 / 生成题目与解析 / 生成卡片</li>
           <li><b>持续反馈</b>：打卡、错题、闪卡复习、统计数据形成学习闭环</li>
         </ol>
-        <p class="muted small">智能体运行在本地 Node.js 服务上，<b>不调用任何外部模型 API，不读取或使用任何账号密钥</b>；对话和学习数据只保存在你自己的浏览器（localStorage）中，不会上传。</p>
+        <p class="muted small">智能体完全在你的浏览器里运行（纯前端、零依赖、无需服务器），<b>不调用任何外部模型 API，不读取或使用任何账号密钥</b>；对话和学习数据只保存在你自己的浏览器（localStorage）中，不会上传。</p>
       </div>
     </div>
     <div class="card">

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1b4b">
+  <meta name="description" content="启学 · 会规划、会出题、会讲题、会盯着你学的 AI 学习智能体">
+  <title>启学 · AI 学习智能体</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">启</div>
+        <div class="brand-text"><b>启学</b><span>AI 学习智能体</span></div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-act="nav" data-view="chat">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+          <span>对话</span>
+        </button>
+        <button class="nav-item" data-act="nav" data-view="plan">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span>学习计划</span>
+          <span class="nav-badge" id="badgePlan"></span>
+        </button>
+        <button class="nav-item" data-act="nav" data-view="quiz">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/><path d="M15.5 16.5l1.5 1.5 3-3"/></svg>
+          <span>测验</span>
+          <span class="nav-badge" id="badgeQuiz"></span>
+        </button>
+        <button class="nav-item" data-act="nav" data-view="cards">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M3 8v10a3 3 0 0 0 3 3h10"/></svg>
+          <span>闪卡</span>
+          <span class="nav-badge" id="badgeCards"></span>
+        </button>
+        <button class="nav-item" data-act="nav" data-view="mistakes">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5Z"/><path d="M9 8l6 6M15 8l-6 6"/></svg>
+          <span>错题本</span>
+          <span class="nav-badge" id="badgeMistakes"></span>
+        </button>
+        <button class="nav-item" data-act="nav" data-view="focus">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+          <span>专注</span>
+        </button>
+        <button class="nav-item" data-act="nav" data-view="stats">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>学习统计</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="engine-pill" id="enginePill"><span class="dot"></span><span id="engineText">正在连接 AI…</span></div>
+        <button class="profile-mini" data-act="nav" data-view="about">
+          <span class="avatar me" id="profileAvatar">学</span>
+          <span class="profile-text"><b id="profileName">同学</b><small id="profileGoal">点击设置学习目标</small></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="viewTitle">对话</h1>
+          <p id="viewSub">和你的 AI 学习搭子聊聊</p>
+        </div>
+        <div class="topbar-right">
+          <span class="date" id="todayDate"></span>
+          <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">连接中…</span></span>
+          <button class="btn ghost sm" data-act="nav" data-view="about" title="关于与设置">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+            <span>关于</span>
+          </button>
+        </div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script src="/engine.js"></script>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
